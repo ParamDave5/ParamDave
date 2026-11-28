@@ -7,6 +7,7 @@ export const resumeUrl =
 
 export const github = 'https://github.com/ParamDave5';
 export const linkedin = 'https://www.linkedin.com/in/param-dave-823910136/';
+export const googleScholar = 'https://scholar.google.com/citations?hl=en&user=vy7y3T8AAAAJ';
 
 // Bump this date whenever the "Now" section on the home page changes.
 export const nowUpdated = new Date('2026-08-01T00:00:00Z');

@@ -1,7 +1,9 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import { Image } from 'astro:assets';
+import postcard from '../../images/easter egg.jpg';
 import { award, publication, roboticsCompetition } from '../data/achievements';
-import { mailto, resumeUrl, github, linkedin } from '../data/site';
+import { mailto, resumeUrl, github, linkedin, googleScholar } from '../data/site';
 import '../styles/home.css';
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const projects = [
@@ -23,6 +25,7 @@ const projects = [
         <a href={mailto}>Email</a>
         <a href={github} target="_blank" rel="noopener">GitHub ↗</a>
         <a href={linkedin} target="_blank" rel="noopener">LinkedIn ↗</a>
+        <a href={googleScholar} target="_blank" rel="noopener">Google Scholar ↗</a>
         <a href={resumeUrl} target="_blank" rel="noopener">Résumé ↗</a>
       </nav>
 
@@ -60,7 +63,7 @@ const projects = [
       </section>
 
       <section class="home-section" aria-labelledby="projects-title">
-        <header><h2 id="projects-title">Selected projects</h2><a href={`${base}/projects`}>All projects ↗</a></header>
+        <header><h2 id="projects-title">Projects</h2><a href={`${base}/projects`}>All projects ↗</a></header>
         <ul class="home-projects">
           {projects.map(project => <li><h3><a href={`${base}/projects#${project.id}`}>{project.title} <span aria-hidden="true">↗</span></a></h3><p>{project.detail}</p></li>)}
         </ul>
@@ -69,7 +72,14 @@ const projects = [
       <section class="home-section" aria-labelledby="experience-title">
         <header><h2 id="experience-title">Experience</h2><a href={`${base}/experience`}>Full experience ↗</a></header>
         <ul class="home-experience">
-          <li><div><h3>TRC Inc</h3><p>Senior Machine Learning Engineer</p></div><span>2025–Present</span></li>
+          <li>
+            <div>
+              <h3>TRC Inc</h3>
+              <p>Senior Machine Learning Engineer · 2025–Present</p>
+              <p>AI/ML Computer Vision Engineer · 2023–2025</p>
+            </div>
+            <span>2023–Present</span>
+          </li>
           <li><div><h3>B Garage</h3><p>Research Intern · Depth estimation</p></div><span>2022</span></li>
         </ul>
       </section>
@@ -90,10 +100,15 @@ const projects = [
       <p>
         I've always looked at the stars and wondered about our place in the universe. From
         both physical and spiritual perspectives, I keep returning to two questions: Who am I,
-        and where do we go next as a civilization? I also love history, financial markets,
-        geopolitics, and theology. I reset by running, hiking, or lifting; play football,
-        cricket, and tennis; and unwind with sitcoms.
+        and <button type="button" class="postcard-toggle" aria-expanded="false" aria-controls="beyond-work-postcard">where do we go next</button> as a civilization? I also love history, financial markets,
+        geopolitics, and theology. When I have time, I take part in competitions and hackathons.
+        I love reading research papers that catch my eye. I reset by running, hiking, swimming, or lifting.
+        I play football and tennis and unwind with sitcoms.
       </p>
+      <div id="beyond-work-postcard" hidden>
+        <Image src={postcard} width={600} format="webp" loading="lazy" class="home-postcard"
+          alt="A drawing of two figures with their arms around each other, looking toward the sea." />
+      </div>
       <p>
         I'm also a firm believer in e/acc and in our ability to solve difficult problems when
         we set aside our differences and work toward becoming a Type I civilization on the
@@ -102,3 +117,14 @@ const projects = [
     </section>
   </section>
 </Layout>
+
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>('.postcard-toggle');
+  const postcard = document.getElementById('beyond-work-postcard');
+  if (toggle && postcard) {
+    toggle.addEventListener('click', () => {
+      postcard.hidden = !postcard.hidden;
+      toggle.setAttribute('aria-expanded', String(!postcard.hidden));
+    });
+  }
+</script>

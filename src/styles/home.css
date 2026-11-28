@@ -90,6 +90,20 @@
 }
 .home-personality h2 { font-size: 1.05rem; font-weight: 600; letter-spacing: -.02em; }
 .home-personality p { margin-top: .65rem; font-size: .82rem; line-height: 1.8; color: var(--muted); }
+.postcard-toggle {
+  cursor: pointer;
+  text-decoration: underline dotted;
+  text-underline-offset: .22em;
+}
+.postcard-toggle:hover, .postcard-toggle:focus-visible { color: var(--accent); }
+.home-postcard {
+  width: min(100%, 18rem);
+  height: auto;
+  margin-top: .85rem;
+  padding: .4rem .4rem .8rem;
+  background: var(--surface-alt);
+  border: 1px solid var(--line);
+}
 @media (max-width: 700px) {
   .home-signature { clear: both; }
   .home-personality { grid-template-columns: 1fr; gap: 1.5rem; padding-block: 1.25rem; }
