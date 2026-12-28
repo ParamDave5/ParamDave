@@ -7,7 +7,7 @@ export const publication = {
   status: 'Open-access paper',
   url: 'https://papers.miccai.org/miccai-2026-sat/MedReason_010.html',
   pdf: 'https://papers.miccai.org/miccai-2026-sat/paper/MedReason_010.pdf',
-  summary: 'A single-GPU medical visual question answering system combining length-prior arbitration for multiple-choice questions with reward-aligned GRPO for grounded, open-ended answers.',
+  summary: 'We built a system that runs on a single GPU and answers both multiple-choice and open-ended questions about medical images.',
 };
 
 // Competition result supplied by Param.
@@ -15,6 +15,7 @@ export const roboticsCompetition = {
   name: 'RoboFineMani',
   year: '2026',
   placement: '7th place',
+  leaderboard: 'https://robofinemani2026.github.io/leaderboard.html',
 };
 
 // Award name supplied by Param; placement confirmed by the trophy photograph.

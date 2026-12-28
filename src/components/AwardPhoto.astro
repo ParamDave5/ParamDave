@@ -1,22 +1,53 @@
 ---
 import { Image } from 'astro:assets';
 import awardPhoto from '../../images/medreason-award.jpeg';
-interface Props { compact?: boolean; showCaption?: boolean; sizes?: string }
-const { compact = false, showCaption = true, sizes } = Astro.props;
+import { award } from '../data/achievements';
 ---
-<figure class:list={['award-photo', { 'award-photo-compact': compact }]}>
+<figure>
   <a href={awardPhoto.src} target="_blank" rel="noopener" aria-label="View the MedReason fourth-place award photo at full size">
     <Image
       src={awardPhoto}
       alt="MICCAI 2026 MedReason Challenge trophy showing fourth place and the names Param Dave, Nishad Kulkarni, and Syed Muhammad Anwar, in front of their research poster."
       width={480}
       widths={[240, 480, 720]}
-      sizes={sizes ?? (compact ? '(max-width: 600px) 240px, 170px' : '(max-width: 600px) calc(100vw - 94px), 340px')}
+      sizes="(max-width: 760px) 185px, 218px"
       format="webp"
-      loading="lazy"
+      loading="eager"
       decoding="async"
     />
-    {!showCaption && <span class="award-photo-open" aria-hidden="true">View photo ↗</span>}
   </a>
-  {showCaption && <figcaption>MedReason Challenge · 4th place <span aria-hidden="true">↗</span></figcaption>}
+  <figcaption class="handwritten">{award.name}</figcaption>
 </figure>
+
+<style>
+  figure {
+    position: relative;
+    justify-self: center;
+    width: min(100%, 14rem);
+    transform: rotate(3deg);
+    padding: .6rem .6rem .5rem;
+    background: #fffefa;
+    box-shadow: 0 1px 3px #2823111f, 0 6px 16px #28231114;
+  }
+  figure::before {
+    content: '';
+    position: absolute;
+    width: 40%;
+    height: 1.45rem;
+    left: 30%;
+    top: -.75rem;
+    transform: rotate(-7deg);
+    background: #ebd5a7c9;
+    pointer-events: none;
+  }
+  a { display: block; cursor: zoom-in; }
+  img { width: 100%; height: auto; aspect-ratio: 1 / 1.1; object-fit: cover; object-position: center 82%; }
+  figcaption { margin-top: .4rem; text-align: center; font-size: 1.25rem; line-height: 1.3; color: #34352d; }
+  @media (prefers-reduced-motion: no-preference) {
+    figure { transition: transform .2s ease; }
+    figure:has(a:hover, a:focus-visible) { transform: rotate(0); }
+  }
+  @media (max-width: 680px) {
+    figure { width: min(100%, 11.75rem); }
+  }
+</style>
