@@ -44,6 +44,7 @@ const projects = [
       <section class="home-section" aria-labelledby="news-title">
         <header><h2 id="news-title">News</h2></header>
         <ul class="home-news">
+          <li><time datetime="2026">2026</time><p>Our <a href="https://huggingface.co/spaces/sheriarty/robot-failure-diagnosis-writeup" target="_blank" rel="noopener">robot failure diagnosis write-up</a> for the White Circle Halo competition is out: post-training Inkling 2 Mini raised fully correct diagnoses from 25.8% to 62.2%.</p></li>
           <li><time datetime={award.year}>{award.year}</time><p><a href={`${base}/research#medreason-award`}>{award.name}</a> — MedReason Challenge at MICCAI.</p></li>
           <li><time datetime={publication.year}>{publication.year}</time><p>Our <a href={publication.url} target="_blank" rel="noopener">medical visual question answering paper</a> is available in the MICCAI MedReason proceedings.</p></li>
           <li><time datetime={roboticsCompetition.year}>{roboticsCompetition.year}</time><p>{roboticsCompetition.placement} in <a href={`${base}/research#robofinemani`}>{roboticsCompetition.name}</a>.</p></li>
