@@ -14,6 +14,7 @@ const results = [
     placement: award.placement,
     url: awardPhoto.src,
     link: 'Award photo',
+    photo: true,
   },
   {
     id: 'robofinemani',
@@ -27,7 +28,7 @@ const results = [
 ---
 <Layout
   title="Research — Param Dave"
-  description="MedReason 2026 paper, MedReason Award — fourth place, and RoboFineMani 2026 — seventh place."
+  description="Param Dave’s research on medical image understanding and robot failure diagnosis, with results from MedReason and RoboFineMani."
 >
   <div class="portfolio-shell research">
     <header>
@@ -48,6 +49,24 @@ const results = [
 
     <Publication />
 
+    <article class="write-up" id="robot-failure-diagnosis" aria-labelledby="robot-title">
+      <div>
+        <p class="venue">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+            <rect x="4" y="7" width="16" height="13" rx="3"/>
+            <path d="M12 7V3H9M2 12v3m20-3v3M9 12v1m6-1v1m-5 3h4"/>
+          </svg>
+          White Circle Halo · 2026
+        </p>
+        <h2 id="robot-title">Why did the robot fail?</h2>
+        <p>After post-training, Inkling 2 Mini correctly explained <strong>62.2%</strong> of
+          robot failures, up from <strong>25.8%</strong>.</p>
+      </div>
+      <a href="https://huggingface.co/spaces/sheriarty/robot-failure-diagnosis-writeup" target="_blank" rel="noopener">
+        Read write-up <span aria-hidden="true">↗</span>
+      </a>
+    </article>
+
     <section class="results" aria-labelledby="results-title">
       <h2 id="results-title">Awards &amp; competitions</h2>
       <ul>
@@ -60,19 +79,36 @@ const results = [
               {result.placement}
             </strong>
             <p>{result.name} <span>{result.detail}</span></p>
-            <a href={result.url} target="_blank" rel="noopener">{result.link} <span aria-hidden="true">↗</span></a>
+            <a href={result.url} target="_blank" rel="noopener" data-award-photo={result.photo}>
+              {result.link}
+              {result.photo ? (
+                <svg width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M3 8V3h5M12 3h5v5M17 12v5h-5M8 17H3v-5"/>
+                </svg>
+              ) : <span aria-hidden="true">↗</span>}
+            </a>
           </li>
         ))}
       </ul>
     </section>
 
-    <section aria-labelledby="research-asides-title">
-      <h2 id="research-asides-title">
-        Between experiments
-        <svg width="29" height="29" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M5 13q9 1 16-.5c.7 5.5-1.6 11.6-7.6 11.9C7 24.7 5.7 19.5 5 13Zm16 1c9-4 7 6-1.5 6M3 27q10 1.3 22-.6M10 10C13 7 7 7 10.5 3M16 9c3-3-3-3 .5-7"/>
+    <details id="between-experiments">
+      <summary>
+        <span>
+          <svg width="29" height="29" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 13q9 1 16-.5c.7 5.5-1.6 11.6-7.6 11.9C7 24.7 5.7 19.5 5 13Zm16 1c9-4 7 6-1.5 6M3 27q10 1.3 22-.6M10 10C13 7 7 7 10.5 3M16 9c3-3-3-3 .5-7"/>
+          </svg>
+          Between experiments
+        </span>
+        <span class="preview" aria-hidden="true">
+          <img src={`${base}/img/ai-time-dilation.webp`} width="55" height="43" loading="lazy" alt="" />
+          <img src={`${base}/img/pooh-hallucination.webp`} width="55" height="43" loading="lazy" alt="" />
+        </span>
+        <span class="sr-only">Research memes</span>
+        <svg class="chevron" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="m5 8 5 5 5-5"/>
         </svg>
-      </h2>
+      </summary>
       <div class="memes">
         <figure>
           <img
@@ -92,16 +128,25 @@ const results = [
           loading="lazy"
         />
       </div>
-    </section>
+    </details>
   </div>
 </Layout>
 
+<script>
+  const asides = document.querySelector<HTMLDetailsElement>('#between-experiments');
+  asides?.addEventListener('toggle', () => {
+    if (asides.open && asides.getBoundingClientRect().bottom > window.innerHeight) {
+      asides.scrollIntoView({ block: 'start' });
+    }
+  });
+</script>
+
 <style>
-  .research { padding-block: 2.5rem 3.5rem; }
-  header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: .75rem; margin-bottom: 2.5rem; }
+  .research { padding-block: 2rem; }
+  header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: .75rem; margin-bottom: 2rem; }
   h1 { position: relative; font-size: clamp(1.75rem, 4vw, 2.25rem); font-weight: 600; line-height: 1.2; letter-spacing: -.045em; }
   h1 svg { position: absolute; inset: 100% 0 auto; width: 100%; color: #d99a37; }
-  h2 { display: flex; align-items: center; gap: .5rem; font-size: 1.25rem; font-weight: 600; line-height: 1.4; letter-spacing: -.025em; }
+  h2, summary { font-size: 1.25rem; font-weight: 600; line-height: 1.4; letter-spacing: -.025em; }
   svg { color: var(--accent); }
   a {
     display: inline-flex;
@@ -114,10 +159,24 @@ const results = [
     text-underline-offset: .25em;
   }
   a:hover { text-decoration: underline; }
+  .write-up {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    margin-top: 2rem;
+    border-top: 1px solid var(--line);
+    padding-top: 1.5rem;
+  }
+  .venue { display: flex; align-items: center; gap: .55rem; font-size: .8rem; font-weight: 500; color: var(--accent); }
+  .write-up h2 { margin-top: .45rem; }
+  .write-up p:last-child { max-width: 65ch; margin-top: .35rem; color: var(--muted); font-size: .95rem; line-height: 1.65; text-wrap: pretty; }
+  .write-up strong { font-weight: 500; color: var(--ink); white-space: nowrap; }
+  .write-up a { flex-shrink: 0; }
   .results {
-    margin-block: 2.5rem 2rem;
+    margin-block: 1.5rem 1rem;
     border-block: 1px solid var(--line);
-    padding-block: 1.75rem 1.25rem;
+    padding-block: 1.5rem 1rem;
   }
   ul { margin-top: .65rem; }
   li {
@@ -128,28 +187,53 @@ const results = [
     font-size: .95rem;
     padding-block: .25rem;
   }
-  strong { display: flex; align-items: center; gap: .6rem; font-weight: 600; }
+  li strong { display: flex; align-items: center; gap: .6rem; font-weight: 600; }
   li p { font-weight: 500; }
   li p span { color: var(--muted); font-size: .85rem; font-weight: 400; margin-left: .5rem; }
+  summary, summary > span:first-child, .preview { display: flex; align-items: center; gap: .55rem; }
+  summary { min-height: 4.25rem; cursor: pointer; list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  summary:hover { color: var(--accent); }
+  summary > span:first-child { margin-right: auto; }
+  .preview { gap: 0; padding-inline: 4px; margin-right: .5rem; }
+  .preview img {
+    width: 3.25rem;
+    aspect-ratio: 5 / 4;
+    height: auto;
+    object-fit: cover;
+    border: 3px solid #fffefa;
+    box-shadow: 0 1px 5px #2222;
+    transform: rotate(-9deg);
+  }
+  .preview img + img { margin-left: -.85rem; transform: rotate(8deg); object-position: left bottom; }
+  .chevron { flex-shrink: 0; }
+  details[open] .preview { visibility: hidden; }
+  details[open] .chevron { transform: rotate(180deg); }
   .memes {
     display: grid;
     grid-template-columns: 1.65fr 1fr;
     align-items: start;
     gap: clamp(1.5rem, 5vw, 4rem);
-    margin-top: 1.5rem;
+    margin-block: 1rem;
   }
   .memes img { display: block; width: 100%; height: auto; border-radius: .5rem; border: 1px solid var(--line); }
   figcaption { margin-top: .7rem; text-align: center; font-size: 1.3rem; line-height: 1.3; color: var(--accent); }
   @media (max-width: 680px) {
     .research { padding-block: 1.75rem 2.5rem; }
-    header { margin-bottom: 2rem; }
-    .results { margin-block: 2rem 1.75rem; padding-block: 1.5rem 1rem; }
+    .write-up { flex-direction: column; align-items: start; gap: .25rem; }
+    .results { margin-block: 1rem .75rem; padding-block: 1.5rem 1rem; }
     li { grid-template-columns: 1fr auto; padding-block: .65rem; }
     li p { grid-column: 1 / -1; grid-row: 1; }
     li p span { display: inline-block; }
-    strong { font-size: .85rem; gap: .4rem; }
+    li strong { font-size: .85rem; gap: .4rem; }
+    summary { font-size: 1.05rem; }
+    .preview { margin-right: 0; }
+    .preview img { width: 2.3rem; border-width: 2px; }
     .memes { grid-template-columns: minmax(0, 1fr); justify-items: center; }
     .memes > img { max-width: 22rem; }
+  }
+  @media (max-width: 380px) {
+    .preview { display: none; }
   }
   @media (max-width: 350px) {
     header a svg { display: none; }
